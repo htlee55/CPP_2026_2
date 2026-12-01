@@ -1,0 +1,29 @@
+#pragma once
+#include <vector>
+#include <memory>
+#include "Spaceship.hpp"
+#include "Bullet.hpp"
+#include "ScoreStore.hpp"
+class Game {
+    sf::RenderWindow window;
+    PlayerSpaceship player;
+    std::vector<std::unique_ptr<Spaceship>> enemies;
+    std::vector<Bullet> bullets;
+    ScoreStore store;
+    int score = 0, best = 0, lives = 3;
+    bool finished = false;
+    float fireTimer = 0.f, spawnTimer = 0.f;
+    void events();
+    void update(float dt);
+    void render();
+    void spawnEnemy();
+    void collisions();
+    void removeOffscreenBullets();
+    void checkPlayerAndEscapedEnemies();
+    void addScore(int points);
+    void loseLife();
+    void reset();
+public:
+    Game();
+    void run();
+};
