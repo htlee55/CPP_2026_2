@@ -1,7 +1,7 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 
-template<class T>
+template<typename T>
 T clampValue(T value, T low, T high) {
     if (value < low) return low;
     if (value > high) return high;
